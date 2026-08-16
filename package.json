@@ -1,0 +1,41 @@
+{
+  "name": "dsh-web-search-router",
+  "version": "0.1.0",
+  "description": "Multi-source web search router for DeepSeek Harness web seam: Tavily & Exa weighted round-robin (2:1), cross-vendor fallback to Bailian/Qwen, 30-min result cache, and 250ms batch merging",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    }
+  },
+  "files": [
+    "lib/index.js"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "id": "web-search-router",
+      "description": "Multi-source web search: Tavily/Exa weighted round-robin + Bailian fallback + cache + batch merge",
+      "inserts": [
+        {
+          "id": "web-search-router",
+          "name": "dsh-web-search-router",
+          "config": {
+            "tavilyUrl": "https://api.tavily.com/search",
+            "apiKeyEnv": "TAVILY_API_KEY",
+            "exaUrl": "https://api.exa.ai/search",
+            "exaKeyEnv": "EXA_API_KEY",
+            "bailianBase": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+            "bailianModel": "qwen3.6-flash",
+            "bailianKeyEnv": "QWEN_TOKEN_PLAN_CN_API_KEY",
+            "maxTokens": 1024
+          }
+        }
+      ]
+    }
+  }
+}
